@@ -1,0 +1,464 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B1DCE000000000000000001 = {isa = PBXBuildFile; fileRef = A1DCE000000000000000020; };
+		B1DCE000000000000000002 = {isa = PBXBuildFile; fileRef = A1DCE000000000000000021; };
+		B1DCE000000000000000003 = {isa = PBXBuildFile; fileRef = A1DCE000000000000000022; };
+		B1DCE000000000000000004 = {isa = PBXBuildFile; fileRef = A1DCE000000000000000023; };
+		B1DCE000000000000000005 = {isa = PBXBuildFile; fileRef = A1DCE000000000000000024; };
+		B1DCE000000000000000006 = {isa = PBXBuildFile; fileRef = A1DCE000000000000000025; };
+		B1DCE000000000000000007 = {isa = PBXBuildFile; fileRef = A1DCE000000000000000026; };
+		B1DCE000000000000000008 = {isa = PBXBuildFile; fileRef = A1DCE000000000000000027; };
+		B1DCE000000000000000009 = {isa = PBXBuildFile; fileRef = A1DCE000000000000000028; };
+		B1DCE000000000000000010 = {isa = PBXBuildFile; fileRef = A1DCE000000000000000029; };
+		B1DCE000000000000000011 = {isa = PBXBuildFile; fileRef = A1DCE00000000000000002A; };
+		B1DCE000000000000000020 = {isa = PBXBuildFile; fileRef = A1DCE000000000000000040; };
+		B1DCE000000000000000021 = {isa = PBXBuildFile; fileRef = A1DCE000000000000000041; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D1DCE000000000000000003 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1DCE000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = D1DCE000000000000000001;
+			remoteInfo = AirDice;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A1DCE000000000000000020 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirDiceApp.swift; sourceTree = "<group>"; };
+		A1DCE000000000000000021 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A1DCE000000000000000022 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiceView.swift; sourceTree = "<group>"; };
+		A1DCE000000000000000023 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugView.swift; sourceTree = "<group>"; };
+		A1DCE000000000000000024 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadphoneMotionService.swift; sourceTree = "<group>"; };
+		A1DCE000000000000000025 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RollDetector.swift; sourceTree = "<group>"; };
+		A1DCE000000000000000026 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiceViewModel.swift; sourceTree = "<group>"; };
+		A1DCE000000000000000027 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionSample.swift; sourceTree = "<group>"; };
+		A1DCE000000000000000028 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RollState.swift; sourceTree = "<group>"; };
+		A1DCE000000000000000029 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RollResult.swift; sourceTree = "<group>"; };
+		A1DCE00000000000000002A = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1DCE000000000000000040 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RollDetectorTests.swift; sourceTree = "<group>"; };
+		A1DCE000000000000000041 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionMathTests.swift; sourceTree = "<group>"; };
+		D1DCE000000000000000004 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AirDice.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D1DCE000000000000000005 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AirDiceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C1DCE000000000000000002 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1DCE000000000000000012 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1DCE000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				A1DCE000000000000000010,
+				A1DCE000000000000000016,
+				A1DCE000000000000000003,
+			);
+			sourceTree = "<group>";
+		};
+		A1DCE000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				D1DCE000000000000000004,
+				D1DCE000000000000000005,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A1DCE000000000000000010 = {
+			isa = PBXGroup;
+			children = (
+				A1DCE000000000000000020,
+				A1DCE000000000000000015,
+				A1DCE000000000000000014,
+				A1DCE000000000000000013,
+				A1DCE000000000000000012,
+				A1DCE000000000000000011,
+				A1DCE00000000000000002A,
+			);
+			path = AirDice;
+			sourceTree = "<group>";
+		};
+		A1DCE000000000000000011 = {
+			isa = PBXGroup;
+			children = (
+				A1DCE000000000000000027,
+				A1DCE000000000000000028,
+				A1DCE000000000000000029,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A1DCE000000000000000012 = {
+			isa = PBXGroup;
+			children = (
+				A1DCE000000000000000025,
+			);
+			path = Logic;
+			sourceTree = "<group>";
+		};
+		A1DCE000000000000000013 = {
+			isa = PBXGroup;
+			children = (
+				A1DCE000000000000000024,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A1DCE000000000000000014 = {
+			isa = PBXGroup;
+			children = (
+				A1DCE000000000000000026,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		A1DCE000000000000000015 = {
+			isa = PBXGroup;
+			children = (
+				A1DCE000000000000000021,
+				A1DCE000000000000000022,
+				A1DCE000000000000000023,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A1DCE000000000000000016 = {
+			isa = PBXGroup;
+			children = (
+				A1DCE000000000000000040,
+				A1DCE000000000000000041,
+			);
+			path = AirDiceTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D1DCE000000000000000001 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1DCE000000000000000011;
+			buildPhases = (
+				C1DCE000000000000000002,
+				C1DCE000000000000000001,
+				C1DCE000000000000000003,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AirDice;
+			productName = AirDice;
+			productReference = D1DCE000000000000000004;
+			productType = "com.apple.product-type.application";
+		};
+		D1DCE000000000000000002 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1DCE000000000000000021;
+			buildPhases = (
+				C1DCE000000000000000012,
+				C1DCE000000000000000011,
+				C1DCE000000000000000013,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D1DCE000000000000000006,
+			);
+			name = AirDiceTests;
+			productName = AirDiceTests;
+			productReference = D1DCE000000000000000005;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1DCE000000000000000001 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					D1DCE000000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					D1DCE000000000000000002 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = D1DCE000000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = F1DCE000000000000000001;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A1DCE000000000000000002;
+			productRefGroup = A1DCE000000000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D1DCE000000000000000001,
+				D1DCE000000000000000002,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C1DCE000000000000000003 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1DCE000000000000000011,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1DCE000000000000000013 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C1DCE000000000000000001 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1DCE000000000000000001,
+				B1DCE000000000000000002,
+				B1DCE000000000000000003,
+				B1DCE000000000000000004,
+				B1DCE000000000000000005,
+				B1DCE000000000000000006,
+				B1DCE000000000000000007,
+				B1DCE000000000000000008,
+				B1DCE000000000000000009,
+				B1DCE000000000000000010,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1DCE000000000000000011 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1DCE000000000000000020,
+				B1DCE000000000000000021,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D1DCE000000000000000006 = {
+			isa = PBXTargetDependency;
+			target = D1DCE000000000000000001;
+			targetProxy = D1DCE000000000000000003;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		E1DCE000000000000000001 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E1DCE000000000000000002 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E1DCE000000000000000011 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6VTV7WB2NK;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMotionUsageDescription = "AirDice uses motion data from compatible AirPods to detect physical dice rolls.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.airdice.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E1DCE000000000000000012 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6VTV7WB2NK;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMotionUsageDescription = "AirDice uses motion data from compatible AirPods to detect physical dice rolls.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.airdice.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		E1DCE000000000000000021 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6VTV7WB2NK;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.airdice.app.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AirDice.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AirDice";
+			};
+			name = Debug;
+		};
+		E1DCE000000000000000022 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6VTV7WB2NK;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.airdice.app.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AirDice.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AirDice";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F1DCE000000000000000001 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1DCE000000000000000001,
+				E1DCE000000000000000002,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1DCE000000000000000011 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1DCE000000000000000011,
+				E1DCE000000000000000012,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1DCE000000000000000021 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1DCE000000000000000021,
+				E1DCE000000000000000022,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A1DCE000000000000000001;
+}

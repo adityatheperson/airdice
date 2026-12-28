@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AirDice — Schiphol Monumental Wayfinding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 390px; height: 844px; overflow: hidden;
+    background: #111111; color: #FFFFFF;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .yellow-band {
+    background: #F5C400; color: #111111;
+    padding: 54px 20px 18px;
+    display: flex; flex-direction: column; gap: 10px;
+    border-bottom: 4px solid #111111;
+  }
+  .band-top {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .pict-box {
+    background: #111111; color: #FFFFFF;
+    padding: 5px 10px; font-weight: 800; font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .band-title {
+    font-size: 28px; font-weight: 800; letter-spacing: -0.03em;
+  }
+  .band-state {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 15px; font-weight: 700;
+  }
+  .concourse-stage {
+    flex: 1; padding: 24px 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 20px;
+  }
+  .sign-die {
+    width: 224px; height: 224px; background: #1B1B1B;
+    border: 4px solid #F5C400;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr); padding: 26px;
+    place-items: center;
+  }
+  .pip {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #FFFFFF;
+  }
+  .gate-readout {
+    width: 100%; display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 2px solid #333333; padding-top: 14px;
+  }
+  .gate-label {
+    font-size: 16px; font-weight: 700; color: #F5C400;
+  }
+  .gate-num {
+    font-size: 64px; font-weight: 800; line-height: 1; color: #FFFFFF;
+  }
+  .bottom-sign {
+    padding: 16px 20px 36px; background: #1B1B1B;
+    border-top: 2px solid #333333;
+  }
+  .sign-head {
+    font-size: 12px; font-weight: 700; color: #F5C400;
+    text-transform: uppercase; margin-bottom: 10px;
+    display: flex; justify-content: space-between;
+  }
+  .gate-strip {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+  }
+  .gate-box {
+    height: 56px; background: #111111; border: 2px solid #444444;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 800; color: #FFFFFF;
+  }
+  .gate-box.first {
+    background: #F5C400; color: #111111; border-color: #F5C400;
+  }
+</style>
+</head>
+<body>
+  <header class="yellow-band">
+    <div class="band-top">
+      <span class="band-title">AirDice</span>
+      <span class="pict-box">IMU · LIVE</span>
+    </div>
+    <div class="band-state">
+      <span>→ Ready to Roll (AirPods Out of Ears)</span>
+      <span>Setup ›</span>
+    </div>
+  </header>
+
+  <main class="concourse-stage">
+    <div class="sign-die">
+      <div class="pip"></div><div></div><div></div>
+      <div></div><div class="pip"></div><div></div>
+      <div></div><div></div><div class="pip"></div>
+    </div>
+    <div class="gate-readout">
+      <span class="gate-label">RESULT · SETTLED</span>
+      <span class="gate-num">03</span>
+    </div>
+  </main>
+
+  <footer class="bottom-sign">
+    <div class="sign-head">
+      <span>Recent Rolls</span>
+      <span>Debug →</span>
+    </div>
+    <div class="gate-strip">
+      <div class="gate-box first">3</div>
+      <div class="gate-box">6</div>
+      <div class="gate-box">1</div>
+      <div class="gate-box">5</div>
+      <div class="gate-box">2</div>
+    </div>
+  </footer>
+</body>
+</html>

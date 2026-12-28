@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AirDice — Cho-Han & Go-Ban Parlor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 390px; height: 844px; overflow: hidden;
+    background: #14110F; color: #EFE6D5;
+    font-family: -apple-system, 'Plus Jakarta Sans', sans-serif;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .topbar {
+    padding: 56px 22px 14px;
+    border-bottom: 1px solid rgba(239, 230, 213, 0.14);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 28px; letter-spacing: 0.02em; color: #EFE6D5;
+  }
+  .status-cell {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border: 1px solid rgba(239, 230, 213, 0.24);
+    background: #1C1714;
+  }
+  .mark-filled {
+    width: 8px; height: 8px; background: #34D399;
+  }
+  .status-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: #EFE6D5;
+  }
+  .stage {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 20px 28px; position: relative;
+  }
+  .lacquer-well {
+    width: 284px; height: 284px; border-radius: 36px;
+    background: radial-gradient(circle at 50% 38%, #241D19 0%, #0D0A09 100%);
+    border: 1px solid rgba(239, 230, 213, 0.16);
+    box-shadow: inset 0 14px 28px rgba(0,0,0,0.85);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 28px;
+  }
+  .ivory-die {
+    width: 196px; height: 196px; border-radius: 34px;
+    background: linear-gradient(145deg, #FBF6EC 0%, #E4D8C1 100%);
+    box-shadow: 0 22px 40px rgba(0,0,0,0.75), inset 0 2px 3px rgba(255,255,255,0.9);
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr); padding: 28px;
+    place-items: center;
+  }
+  .pip {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: #161311;
+    box-shadow: inset 0 3px 5px rgba(0,0,0,0.75);
+  }
+  .pip.crimson {
+    width: 34px; height: 34px;
+    background: radial-gradient(circle at 35% 35%, #E03C31 0%, #9E1F17 100%);
+  }
+  .readout { text-align: center; }
+  .readout-num {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 44px; font-weight: 400; color: #EFE6D5; line-height: 1.05;
+  }
+  .readout-sub {
+    margin-top: 6px; font-size: 13px; color: rgba(239, 230, 213, 0.65);
+  }
+  .history-ledger {
+    border-top: 1px solid rgba(239, 230, 213, 0.14);
+    padding: 18px 22px 36px; background: #181411;
+  }
+  .ledger-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px; font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: rgba(239, 230, 213, 0.58);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .hanko-row {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    border: 1px solid rgba(239, 230, 213, 0.2);
+  }
+  .hanko-cell {
+    height: 58px; border-right: 1px solid rgba(239, 230, 213, 0.14);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px;
+  }
+  .hanko-cell:last-child { border-right: none; }
+  .hanko-cell.active { background: rgba(200, 50, 40, 0.16); }
+  .hanko-val {
+    font-family: 'Instrument Serif', serif; font-size: 26px; color: #EFE6D5;
+  }
+  .hanko-cell.active .hanko-val { color: #E04F44; }
+  .hanko-turn {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px;
+    color: rgba(239, 230, 213, 0.45);
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">AirDice</div>
+    <div class="status-cell">
+      <span class="mark-filled"></span>
+      <span class="status-text">Ready to Roll · Live</span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="lacquer-well">
+      <div class="ivory-die">
+        <div class="pip"></div><div></div><div class="pip"></div>
+        <div></div><div class="pip crimson"></div><div></div>
+        <div class="pip"></div><div></div><div class="pip"></div>
+      </div>
+    </div>
+    <div class="readout">
+      <div class="readout-num">Five</div>
+      <div class="readout-sub">Settled · Shake AirPods in hand for next roll</div>
+    </div>
+  </main>
+
+  <footer class="history-ledger">
+    <div class="ledger-head">
+      <span>Roll Ledger (Last 5)</span>
+      <span>Setup &amp; Telemetry ›</span>
+    </div>
+    <div class="hanko-row">
+      <div class="hanko-cell active"><span class="hanko-val">5</span><span class="hanko-turn">NOW</span></div>
+      <div class="hanko-cell"><span class="hanko-val">2</span><span class="hanko-turn">-1</span></div>
+      <div class="hanko-cell"><span class="hanko-val">6</span><span class="hanko-turn">-2</span></div>
+      <div class="hanko-cell"><span class="hanko-val">1</span><span class="hanko-turn">-3</span></div>
+      <div class="hanko-cell"><span class="hanko-val">4</span><span class="hanko-turn">-4</span></div>
+    </div>
+  </footer>
+</body>
+</html>

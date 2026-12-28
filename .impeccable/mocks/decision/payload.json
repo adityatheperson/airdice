@@ -1,0 +1,260 @@
+{
+  "title": "Choose the visual world for AirDice",
+  "question": "The roll assigned Cho-Han & Go-Ban Parlor. Keep it, choose Tournament Backgammon or a challenger, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Cho-Han & Go-Ban Parlor",
+      "kicker": "THE ROLL",
+      "lineage": "Japanese Hinoki cypress Go boards, Urushi lacquer dice bowls & Sumi ink scorecards",
+      "thesis": "A serene tabletop lacquer rolling well where an ivory die with a crimson Ace pip commands an uncluttered hinoki-and-urushi stage.",
+      "palette": [
+        "#14110F",
+        "#EFE6D5",
+        "#C83228",
+        "#2A231F"
+      ],
+      "materials": [
+        "urushi matte lacquer",
+        "hinoki ivory bone",
+        "vermilion hanko seal"
+      ],
+      "viewport": "Top status bar with fixed state-mark cell, central sunken Urushi lacquer rolling well with 220pt ivory die, and 1px hairline 5-roll hanko history strip below.",
+      "risk": "Too quiet if the contrast between the lacquer well and ivory die is softened.",
+      "raised": [
+        {
+          "from": "challenger-timetable",
+          "raise": "Connection status uses a fixed state-mark cell (filled green for Ready to Roll, hollow amber for Waiting, vermilion strike for Unavailable)."
+        },
+        {
+          "from": "challenger-console",
+          "raise": "Panels divide by 1px hairline seams rather than heavy drop-shadowed cards so only the physical die carries 3D elevation."
+        },
+        {
+          "from": "challenger-saville",
+          "raise": "Generous unprinted negative space surrounds the central die well so the face is readable across a crowded game table."
+        }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html",
+      "htmlFrame": "390x844",
+      "comp": ".impeccable/mocks/decision/assigned.png"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Tournament Backgammon Marquetry",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Luxury tournament backgammon attaché boards in walnut, bone & oxblood leather",
+      "thesis": "A warm walnut-and-oxblood tabletop dice tray with a precision bone doubling-cube die and inlaid 5-roll history rail.",
+      "palette": [
+        "#1D1511",
+        "#F4EDE1",
+        "#9E2B25",
+        "#C89D54"
+      ],
+      "materials": [
+        "oiled walnut marquetry",
+        "weighted bone cube",
+        "brushed brass inlay"
+      ],
+      "viewport": "Brushed-brass AirPods status header over a stitched walnut rolling field, central bone die with recessed pips, and 5 inlaid cube slots at the foot.",
+      "risk": "Familiar luxury tabletop territory that most board-game companion apps gravitate toward.",
+      "html": ".impeccable/mocks/decision/model-pick.html",
+      "htmlFrame": "390x844",
+      "comp": ".impeccable/mocks/decision/model-pick.png"
+    },
+    {
+      "id": "challenger-split-flap",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-split-flap-concourse",
+      "label": "Split-Flap Concourse Board",
+      "verdict": "competitive",
+      "lineage": "Solari Udine mechanical rail concourse departure boards",
+      "thesis": "A mechanical split-flap tabletop scoreboard where each AirPods shake cascades the die flaps and clacks the result into a 5-turn register.",
+      "palette": [
+        "#141517",
+        "#F5F5F0",
+        "#F0A500",
+        "#26292E"
+      ],
+      "materials": [
+        "matte black aluminum flaps",
+        "brushed steel frame",
+        "amber status lamp"
+      ],
+      "viewport": "Brushed-steel header with glowing amber/green status lamp, monumental split-flap die module with horizontal hinge seam, and 5 tabular departure-row history cells.",
+      "case": "Fuses cleanly: discrete mechanical state flips (IDLE → ROLLING → RESULT) and 5-cell tabular history feel intensely physical.",
+      "risk": "Can feel more like transit instrumentation than a warm board-game piece if flap seams overpower the pips.",
+      "html": ".impeccable/mocks/decision/challenger-split-flap.html",
+      "htmlFrame": "390x844",
+      "comp": ".impeccable/mocks/decision/challenger-split-flap.png",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse.webp"
+    },
+    {
+      "id": "challenger-wayfinding",
+      "kind": "challenger",
+      "catalogId": "wayfinding-cartography-signage-terminal-yellow-wayfinding",
+      "label": "Schiphol Monumental Wayfinding",
+      "verdict": "competitive",
+      "lineage": "International airport overhead yellow signage systems (Kho Liang Ie / Frutiger)",
+      "thesis": "High-contrast Schiphol yellow and matte-black graphic wayfinding built to be read instantaneously from across any game table.",
+      "palette": [
+        "#F5C400",
+        "#111111",
+        "#FFFFFF",
+        "#222222"
+      ],
+      "materials": [
+        "saturated yellow sign band",
+        "matte black inset square",
+        "crisp white pictograms"
+      ],
+      "viewport": "Saturated yellow top status band with black humanist type, monumental black inset die square with stark white pips, and 5 high-contrast black-and-white history tiles.",
+      "case": "Unbeatable across-the-table legibility for group board-game nights; every state change reads in a millisecond.",
+      "risk": "Bold yellow-and-black signage energy is loud in dim evening living rooms.",
+      "html": ".impeccable/mocks/decision/challenger-wayfinding.html",
+      "htmlFrame": "390x844",
+      "comp": ".impeccable/mocks/decision/challenger-wayfinding.png",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding.webp"
+    },
+    {
+      "id": "challenger-ticket-wallet",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-jet-age-ticket-wallet",
+      "label": "Club Scorecard & Coupon Stub",
+      "verdict": "competitive",
+      "lineage": "Jet-age carbon-copy coupon booklets & vintage parlor game scorecards",
+      "thesis": "A crisp paper scorecard where each physical AirPods roll stamps a carbon-ink die face into a numbered turn ledger.",
+      "palette": [
+        "#FAF7F0",
+        "#182B49",
+        "#D63629",
+        "#4A3570"
+      ],
+      "materials": [
+        "heavy ivory coupon stock",
+        "carrier navy hairline rules",
+        "signal red & carbon stamp ink"
+      ],
+      "viewport": "Navy-ruled scorecard header with stamped READY state, central engraved navy-and-red die on ivory stock, and a 5-column ruled turn ledger below.",
+      "case": "Resonates strongly with board gamers who love physical paper scorepads (Yahtzee, Clue, railroad games).",
+      "risk": "Light paper ground shifts away from dark-mode evening lighting unless warm ivory tones are carefully balanced.",
+      "html": ".impeccable/mocks/decision/challenger-ticket-wallet.html",
+      "htmlFrame": "390x844",
+      "comp": ".impeccable/mocks/decision/challenger-ticket-wallet.png",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-jet-age-ticket-wallet-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/vernacular-ephemera-jet-age-ticket-wallet.webp"
+    },
+    {
+      "id": "challenger-timetable",
+      "kind": "challenger",
+      "catalogId": "rw-timetable-slide-rack",
+      "label": "Goldenrod Timetable Slide Rack",
+      "verdict": "declined",
+      "lineage": "1971 pocket airline timetables on a lit goldenrod bed",
+      "thesis": "Single-type-size raked glass slides over a lit goldenrod bed.",
+      "palette": [
+        "#E5B842",
+        "#1A1A18",
+        "#F5EFE0",
+        "#C83228"
+      ],
+      "materials": [
+        "lit goldenrod stock",
+        "raked tinted acetate"
+      ],
+      "viewport": "11-degree raked slide strips with single-size tabular figures.",
+      "risk": "Single-size typography fights a monumental central die.",
+      "case": "Declined: single-type-size restraint and 11-degree raked slides work against a giant focal die face.",
+      "kept": "Fixed state-mark cell grammar (filled holds, hollow waits, vermilion strikes).",
+      "hero": "https://impeccable.style/worlds/cards/rw-timetable-slide-rack-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/rw-timetable-slide-rack.webp"
+    },
+    {
+      "id": "challenger-console",
+      "kind": "challenger",
+      "catalogId": "digital-design-canon-dark-first-developer-console",
+      "label": "Graphite Hairline Console",
+      "verdict": "declined",
+      "lineage": "Dark-first developer consoles with 1px hairline panel seams",
+      "thesis": "Graphite workspace divided by 1px hairline seams and syntax-colored state dots.",
+      "palette": [
+        "#121316",
+        "#1C1E24",
+        "#E5E7EB",
+        "#38BDF8"
+      ],
+      "materials": [
+        "matte graphite",
+        "1px hairline borders"
+      ],
+      "viewport": "Tiled graphite panels with monospaced figures and hairline dividers.",
+      "risk": "Looks like a developer utility rather than a consumer board-game app.",
+      "case": "Declined: reads as a developer IDE rather than a warm tabletop game piece.",
+      "kept": "1px hairline structural seams instead of floating drop-shadowed cards.",
+      "hero": "https://impeccable.style/worlds/cards/digital-design-canon-dark-first-developer-console-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/digital-design-canon-dark-first-developer-console.webp"
+    },
+    {
+      "id": "challenger-saville",
+      "kind": "challenger",
+      "catalogId": "brand-identity-canon-saville-catalog-sleeve",
+      "label": "Saville Catalog Sleeve",
+      "verdict": "declined",
+      "lineage": "Factory Records matte-black catalog sleeves with coded color blocks",
+      "thesis": "Vast matte-black sleeve with a white hairline IMU pulse plot and color-coded numeral blocks.",
+      "palette": [
+        "#0A0A0A",
+        "#FFFFFF",
+        "#E11D48",
+        "#2563EB"
+      ],
+      "materials": [
+        "unprinted matte black",
+        "white hairline plot"
+      ],
+      "viewport": "Central pulsar motion plot with catalog number and color-block legend.",
+      "risk": "Color-coded blocks obscure instant dice reading.",
+      "case": "Declined: players around a game table need an instant die face, not a color code to decode.",
+      "kept": "Vast unprinted negative space around the central artifact.",
+      "hero": "https://impeccable.style/worlds/cards/brand-identity-canon-saville-catalog-sleeve-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/brand-identity-canon-saville-catalog-sleeve.webp"
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "code",
+    "toggle": true
+  },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "Apple HIG Tabletop Utility",
+    "thesis": "Clean iOS 17 native dark interface with SF Pro Rounded, tactile 3D die, and standard system materials.",
+    "palette": [
+      "#0B0D13",
+      "#181C26",
+      "#F5F7FA",
+      "#3B82F6"
+    ],
+    "materials": [
+      "iOS ultraThinMaterial",
+      "SF Pro Rounded",
+      "beveled slate die"
+    ],
+    "viewport": "Standard iOS navigation header, centered beveled die stage, and 5-tile recent rolls strip.",
+    "risk": "Familiar iOS utility look without a signature tabletop material world.",
+    "html": ".impeccable/mocks/decision/canon.html",
+    "htmlFrame": "390x844",
+    "comp": ".impeccable/mocks/decision/canon.png"
+  },
+  "steer": true
+}

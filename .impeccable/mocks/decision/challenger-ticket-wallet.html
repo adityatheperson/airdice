@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AirDice — Club Scorecard & Coupon Stub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 390px; height: 844px; overflow: hidden;
+    background: #FAF7F0; color: #182B49;
+    font-family: 'Space Grotesk', -apple-system, sans-serif;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 52px 18px 32px;
+  }
+  .coupon-head {
+    border: 2px solid #182B49; background: #FFFFFF;
+  }
+  .coupon-top {
+    background: #182B49; color: #FAF7F0;
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .coupon-brand {
+    font-size: 20px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .stamp-ready {
+    background: #D63629; color: #FFFFFF;
+    padding: 3px 8px; font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; font-weight: 700;
+  }
+  .coupon-meta {
+    padding: 8px 14px; font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; display: flex; justify-content: space-between;
+    color: #182B49;
+  }
+  .score-stage {
+    flex: 1; margin: 14px 0; border: 2px solid #182B49;
+    background: #FFFFFF; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 22px;
+    position: relative;
+  }
+  .stamped-die {
+    width: 196px; height: 196px; border: 3px solid #182B49;
+    border-radius: 26px; background: #FAF7F0;
+    box-shadow: 6px 6px 0 #182B49;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr); padding: 26px;
+    place-items: center; margin-bottom: 24px;
+  }
+  .pip {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: #182B49;
+  }
+  .pip.red { width: 34px; height: 34px; background: #D63629; }
+  .carbon-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 28px; font-weight: 700; color: #4A3570;
+  }
+  .carbon-sub {
+    margin-top: 4px; font-size: 12px; color: #182B49;
+  }
+  .stub-ledger {
+    border: 2px solid #182B49; background: #FFFFFF;
+  }
+  .stub-bar {
+    padding: 6px 12px; border-bottom: 1px solid #182B49;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    display: flex; justify-content: space-between;
+    text-transform: uppercase;
+  }
+  .stub-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+  }
+  .stub-box {
+    height: 62px; border-right: 1px solid #182B49;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .stub-box:last-child { border-right: none; }
+  .stub-turn { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #64748B; }
+  .stub-val {
+    font-family: 'IBM Plex Mono', monospace; font-size: 26px;
+    font-weight: 700; color: #4A3570;
+  }
+  .stub-box.active .stub-val { color: #D63629; }
+</style>
+</head>
+<body>
+  <header class="coupon-head">
+    <div class="coupon-top">
+      <span class="coupon-brand">AirDice Scorecard</span>
+      <span class="stamp-ready">READY · LIVE</span>
+    </div>
+    <div class="coupon-meta">
+      <span>AIRPODS IMU CONTROLLER</span>
+      <span>EAR DETECT: OFF</span>
+    </div>
+  </header>
+
+  <main class="score-stage">
+    <div class="stamped-die">
+      <div></div><div></div><div></div>
+      <div></div><div class="pip red"></div><div></div>
+      <div></div><div></div><div></div>
+    </div>
+    <div class="carbon-num">FACE 01 · ACE</div>
+    <div class="carbon-sub">Shake AirPods outside ears to stamp next turn</div>
+  </main>
+
+  <footer class="stub-ledger">
+    <div class="stub-bar">
+      <span>Turn Coupons (Last 5)</span>
+      <span>Telemetry Stub ›</span>
+    </div>
+    <div class="stub-grid">
+      <div class="stub-box active"><span class="stub-turn">T-05</span><span class="stub-val">1</span></div>
+      <div class="stub-box"><span class="stub-turn">T-04</span><span class="stub-val">5</span></div>
+      <div class="stub-box"><span class="stub-turn">T-03</span><span class="stub-val">4</span></div>
+      <div class="stub-box"><span class="stub-turn">T-02</span><span class="stub-val">6</span></div>
+      <div class="stub-box"><span class="stub-turn">T-01</span><span class="stub-val">2</span></div>
+    </div>
+  </footer>
+</body>
+</html>
