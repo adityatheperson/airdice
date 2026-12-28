@@ -1,365 +1,329 @@
 import SwiftUI
+import UIKit
+
+enum TableStyle {
+    static let background = Color(red: 0.039, green: 0.09, blue: 0.086)
+    static let center = Color(red: 0.098, green: 0.23, blue: 0.204)
+    static let ivory = Color(red: 0.965, green: 0.953, blue: 0.914)
+    static let secondary = Color(red: 0.706, green: 0.784, blue: 0.753)
+    static let mint = Color(red: 0.573, green: 0.898, blue: 0.78)
+    static let amber = Color(red: 1, green: 0.824, blue: 0.541)
+}
+
+enum MotionConnectionPresentation {
+    case waiting, checking, unavailable, live
+
+    @MainActor
+    static func resolve(service: HeadphoneMotionService, now: Date, requestedAt: Date) -> Self {
+        if service.status == .unavailable { return .unavailable }
+        guard service.isStreaming, service.status != .waiting else { return .waiting }
+        if service.sampleCount > 0, service.errorMessage == nil,
+           let last = service.lastSampleReceivedAt,
+           (0...3).contains(now.timeIntervalSince(last)) {
+            return .live
+        }
+        return service.sampleCount == 0 && now.timeIntervalSince(requestedAt) < 3
+            ? .checking : .unavailable
+    }
+
+    var title: String {
+        switch self {
+        case .waiting: return "Waiting for AirPods"
+        case .checking: return "Checking for motion…"
+        case .unavailable: return "Motion unavailable"
+        case .live: return "Ready to roll"
+        }
+    }
+}
 
 public struct ContentView: View {
     @StateObject private var viewModel: DiceViewModel
+    @ObservedObject private var service: HeadphoneMotionService
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.colorSchemeContrast) private var contrast
     @State private var showDebug = false
     @State private var showSetup = false
+    @State private var simulationInProgress = false
+    @State private var trackingRequestedAt = Date()
 
     @MainActor
     public init(viewModel: DiceViewModel? = nil) {
-        _viewModel = StateObject(wrappedValue: viewModel ?? DiceViewModel())
+        let model = viewModel ?? DiceViewModel()
+        _viewModel = StateObject(wrappedValue: model)
+        _service = ObservedObject(wrappedValue: model.motionService)
     }
-
-    // MARK: - Palette (tinted slate dark world)
-
-    private let canvasTop = Color(red: 0.06, green: 0.07, blue: 0.11)
-    private let canvasBottom = Color(red: 0.03, green: 0.04, blue: 0.07)
-    private let elevatedSurface = Color(red: 0.10, green: 0.12, blue: 0.17)
-    private let primaryText = Color(red: 0.95, green: 0.96, blue: 0.99)
-    private let secondaryText = Color(red: 0.68, green: 0.73, blue: 0.84)
-    private let mutedText = Color(red: 0.54, green: 0.59, blue: 0.70)
-    private let accentBlue = Color(red: 0.27, green: 0.56, blue: 0.98)
 
     public var body: some View {
         NavigationStack {
-            ZStack {
-                LinearGradient(
-                    colors: [canvasTop, canvasBottom],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-                .ignoresSafeArea()
-
-                ScrollView(showsIndicators: false) {
-                    VStack(spacing: 22) {
-                        statusHeaderBar
-                        dieStage
-                        historyStrip
+            GeometryReader { geometry in
+                TimelineView(.periodic(from: .now, by: 1)) { context in
+                    let live = hasFreshMotion(at: context.date)
+                    let compact = geometry.size.width > geometry.size.height
+                        && !typeSize.isAccessibilitySize
+                    ScrollView {
+                        Group {
+                            if compact {
+                                HStack(spacing: 32) {
+                                    die(live: live, size: min(geometry.size.height * 0.72, 248))
+                                        .frame(maxWidth: .infinity)
+                                    VStack(spacing: 24) {
+                                        connection(live: live, now: context.date)
+                                        caption(live: live)
+                                        history
+                                    }
+                                    .frame(maxWidth: .infinity)
+                                }
+                            } else {
+                                VStack(spacing: 0) {
+                                    connection(live: live, now: context.date)
+                                    Spacer(minLength: 36)
+                                    die(live: live, size: min(
+                                        geometry.size.width * 0.64,
+                                        max(176, geometry.size.height * 0.40), 292
+                                    ))
+                                    .padding(.bottom, 32)
+                                    caption(live: live)
+                                    Spacer(minLength: 40)
+                                    history
+                                }
+                            }
+                        }
+                        .padding(.horizontal, geometry.size.width < 360 ? 20 : 28)
+                        .padding(.top, 12)
+                        .padding(.bottom, 28)
+                        .frame(minHeight: geometry.size.height)
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 8)
-                    .padding(.bottom, 16)
+                    .scrollIndicators(.hidden)
                 }
-            }
-            .safeAreaInset(edge: .bottom) {
-                bottomControlBar
+                .background {
+                    RadialGradient(
+                        colors: [TableStyle.center, TableStyle.background],
+                        center: .init(x: 0.5, y: 0.40),
+                        startRadius: 0, endRadius: geometry.size.width * 0.85
+                    )
+                    .ignoresSafeArea()
+                }
             }
             .navigationTitle("AirDice")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(.hidden, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        showSetup = true
-                    } label: {
-                        Label("AirPods Setup", systemImage: "ear.badge.waveform")
-                            .labelStyle(.iconOnly)
+                    Button { showSetup = true } label: {
+                        Image(systemName: "questionmark.circle")
                             .frame(minWidth: 44, minHeight: 44)
                     }
-                    .accessibilityLabel("AirPods setup instructions")
+                    .accessibilityLabel("Set up AirPods")
                 }
-
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showDebug = true
-                    } label: {
-                        Label("Sensor Debug", systemImage: "slider.horizontal.3")
-                            .labelStyle(.iconOnly)
+                    Button { showDebug = true } label: {
+                        Image(systemName: "slider.horizontal.3")
                             .frame(minWidth: 44, minHeight: 44)
                     }
-                    .accessibilityLabel("Open sensor debugging and calibration")
+                    .accessibilityLabel("Sensor debug and manual test")
                 }
             }
+            .sheet(isPresented: $showSetup) { setup }
             .sheet(isPresented: $showDebug) {
-                DebugView(viewModel: viewModel)
+                DebugView(viewModel: viewModel, trackingRequestedAt: trackingRequestedAt) {
+                    simulationInProgress = true
+                    showDebug = false
+                }
             }
-            .sheet(isPresented: $showSetup) {
-                setupSheet
-            }
-            .onAppear {
+            .task {
+                trackingRequestedAt = .now
                 viewModel.startMotionTracking()
+                #if DEBUG
+                // Explicit UI-review entry points; never synthesize sensor input.
+                let arguments = ProcessInfo.processInfo.arguments
+                showDebug = arguments.contains("-review-debug")
+                showSetup = arguments.contains("-review-setup")
+                if arguments.contains("-review-simulate") {
+                    simulationInProgress = true
+                    viewModel.simulateRoll()
+                }
+                #endif
+            }
+            .onChange(of: viewModel.isRolling) { _, rolling in
+                if !rolling { simulationInProgress = false }
+            }
+            .onChange(of: viewModel.rollHistory.first?.id) { _, _ in
+                guard let result = viewModel.rollHistory.first else { return }
+                UIAccessibility.post(
+                    notification: .announcement,
+                    argument: "\(result.isSimulated ? "Simulated roll" : "Rolled") \(result.value)"
+                )
             }
         }
-        .tint(accentBlue)
+        .tint(TableStyle.mint)
         .preferredColorScheme(.dark)
     }
 
-    // MARK: - Top Status & Out-of-Ear Setup Strip
+    private var secondary: Color {
+        contrast == .increased ? TableStyle.ivory : TableStyle.secondary
+    }
 
-    private var statusHeaderBar: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 10) {
-                Circle()
-                    .fill(statusColor)
-                    .frame(width: 9, height: 9)
+    private func hasFreshMotion(at now: Date) -> Bool {
+        MotionConnectionPresentation.resolve(
+            service: service, now: now, requestedAt: trackingRequestedAt
+        ) == .live
+    }
 
-                Text(viewModel.motionStatus.displayText)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(primaryText)
-
-                if viewModel.lastSample != nil && viewModel.motionService.isStreaming {
-                    Text("LIVE")
-                        .font(.caption2.monospaced().weight(.bold))
-                        .foregroundStyle(Color(red: 0.25, green: 0.88, blue: 0.56))
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(
-                            Capsule(style: .continuous)
-                                .fill(Color(red: 0.25, green: 0.88, blue: 0.56).opacity(0.16))
-                        )
-                        .accessibilityLabel("Motion data is streaming live")
-                }
-
-                Spacer(minLength: 6)
-
-                Button {
-                    showSetup = true
-                } label: {
-                    HStack(spacing: 4) {
-                        Text("Ear Detection Off?")
-                            .font(.caption.weight(.medium))
-                        Image(systemName: "chevron.right")
-                            .font(.caption2.weight(.semibold))
-                    }
-                    .foregroundStyle(secondaryText)
-                }
-                .frame(minHeight: 32)
-            }
-
-            if let sample = viewModel.lastSample, viewModel.motionService.isStreaming {
-                HStack(spacing: 16) {
-                    telemetryItem(
-                        label: "ROT",
-                        value: String(format: "%.1f rad/s", sample.rotationMagnitude),
-                        highlighted: sample.rotationMagnitude >= viewModel.config.rotationStartThreshold
-                    )
-                    telemetryItem(
-                        label: "ACC",
-                        value: String(format: "%.2f g", sample.accelerationMagnitude),
-                        highlighted: sample.accelerationMagnitude >= viewModel.config.accelerationStartThreshold
-                    )
-                    telemetryItem(
-                        label: "FSM",
-                        value: viewModel.detectorState.displayText,
-                        highlighted: viewModel.detectorState == .rolling
-                    )
-                }
-            } else {
-                Text("Disable Automatic Ear Detection in Settings → Bluetooth → AirPods before rolling outside your ears.")
-                    .font(.caption)
-                    .foregroundStyle(secondaryText)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(elevatedSurface)
+    private func connection(live: Bool, now: Date) -> some View {
+        let state = MotionConnectionPresentation.resolve(
+            service: service, now: now, requestedAt: trackingRequestedAt
         )
+        let fault = state == .unavailable
+        let title = live
+            ? (viewModel.isRolling && !simulationInProgress ? "AirPods active" : "Ready to roll")
+            : state.title
+        return Label(title, systemImage: fault ? "exclamationmark.circle" : "airpods")
+            .font(.subheadline.weight(.medium))
+            .foregroundStyle(live ? TableStyle.mint : (fault ? TableStyle.amber : secondary))
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .accessibilityIdentifier("motion-status")
     }
 
-    private func telemetryItem(label: String, value: String, highlighted: Bool) -> some View {
-        HStack(spacing: 5) {
-            Text(label)
-                .font(.caption2.monospaced().weight(.semibold))
-                .foregroundStyle(mutedText)
-            Text(value)
-                .font(.caption.monospacedDigit().weight(.semibold))
-                .foregroundStyle(highlighted ? Color(red: 0.98, green: 0.64, blue: 0.24) : primaryText)
-        }
+    private func die(live: Bool, size: CGFloat) -> some View {
+        DiceView(value: viewModel.currentValue,
+                 isRolling: viewModel.isRolling && (live || simulationInProgress),
+                 size: size)
     }
 
-    private var statusColor: Color {
-        switch viewModel.motionStatus {
-        case .ready:
-            return Color(red: 0.25, green: 0.88, blue: 0.56)
-        case .rolling:
-            return Color(red: 0.98, green: 0.64, blue: 0.24)
-        case .result:
-            return accentBlue
-        case .waiting:
-            return Color(red: 0.96, green: 0.78, blue: 0.28)
-        case .unavailable:
-            return Color(red: 0.96, green: 0.36, blue: 0.36)
-        }
-    }
+    private func caption(live: Bool) -> some View {
+        VStack(spacing: 8) {
+            Text(resultTitle(live: live))
+                .font(.title2.weight(.semibold))
+                .foregroundStyle(simulationInProgress || latestIsSimulated
+                    ? TableStyle.amber : TableStyle.ivory)
+                .multilineTextAlignment(.center)
+                .contentTransition(.numericText())
+                .accessibilityIdentifier("roll-caption")
 
-    // MARK: - Center Die Stage (unboxed focal point)
-
-    private var dieStage: some View {
-        VStack(spacing: 20) {
-            DiceView(value: viewModel.currentValue, isRolling: viewModel.isRolling, size: 204)
-                .padding(.top, 10)
-
-            VStack(spacing: 6) {
-                if viewModel.isRolling {
-                    Text("Rolling...")
-                        .font(.title2.weight(.bold))
-                        .foregroundStyle(primaryText)
-                } else if let v = viewModel.currentValue {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text("Rolled \(v)")
-                            .font(.title.weight(.bold).monospacedDigit())
-                            .foregroundStyle(primaryText)
-                        if let latest = viewModel.rollHistory.first, latest.isSimulated {
-                            Text("SIMULATED")
-                                .font(.caption2.monospaced().weight(.bold))
-                                .foregroundStyle(Color(red: 0.96, green: 0.78, blue: 0.28))
-                                .padding(.horizontal, 7)
-                                .padding(.vertical, 3)
-                                .background(
-                                    Capsule(style: .continuous)
-                                        .fill(Color(red: 0.96, green: 0.78, blue: 0.28).opacity(0.16))
-                                )
-                        }
-                    }
-                    .accessibilityLabel("Dice result \(v)")
-                } else {
-                    Text("Roll your AirPods")
-                        .font(.title2.weight(.bold))
-                        .foregroundStyle(primaryText)
-                }
-
-                Text(statusMessage)
-                    .font(.subheadline)
-                    .foregroundStyle(secondaryText)
+            if live {
+                Text(viewModel.isRolling ? "Let them come to rest." : "Hold them outside your ears.")
+                    .font(.body)
+                    .foregroundStyle(secondary)
                     .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 12)
+            } else {
+                Button("Set up AirPods", systemImage: "arrow.up.right") {
+                    showSetup = true
+                }
+                .font(.body.weight(.medium))
+                .frame(minHeight: 44)
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
+        .frame(minHeight: 92, alignment: .top)
     }
 
-    // MARK: - Last Five Rolls
+    private var latestIsSimulated: Bool {
+        viewModel.rollHistory.first?.isSimulated == true
+    }
 
-    private var historyStrip: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text("Recent Rolls")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(secondaryText)
-                Spacer()
-                if !viewModel.lastFiveResults.isEmpty {
-                    Text("Last \(viewModel.lastFiveResults.count) of 5")
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(mutedText)
-                }
-            }
+    private func resultTitle(live: Bool) -> String {
+        if simulationInProgress && viewModel.isRolling { return "Simulating…" }
+        if viewModel.isRolling && live {
+            return viewModel.detectorState == .settling ? "Let them settle" : "Rolling…"
+        }
+        if let value = viewModel.currentValue {
+            if latestIsSimulated { return "Simulated roll: \(value)" }
+            return live ? "Rolled \(value)" : "Last roll: \(value)"
+        }
+        switch MotionConnectionPresentation.resolve(
+            service: service, now: .now, requestedAt: trackingRequestedAt
+        ) {
+        case .live: return "Shake your AirPods"
+        case .waiting: return "Connect your AirPods"
+        case .checking: return "Hold AirPods in your hand"
+        case .unavailable: return "Check AirPods setup"
+        }
+    }
 
+    private var history: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("Recent rolls")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(secondary)
             if viewModel.lastFiveResults.isEmpty {
-                HStack(spacing: 10) {
-                    ForEach(0..<5, id: \.self) { _ in
-                        RoundedRectangle(cornerRadius: 11, style: .continuous)
-                            .fill(elevatedSurface)
-                            .frame(width: 46, height: 46)
+                Text("No rolls yet")
+                    .font(.body)
+                    .foregroundStyle(secondary)
+                    .frame(maxWidth: .infinity, minHeight: 58, alignment: .leading)
+            } else if typeSize.isAccessibilitySize {
+                ForEach(Array(viewModel.lastFiveResults.enumerated()), id: \.element.id) { index, result in
+                    HStack {
+                        Text(index == 0 ? "Latest" : "Previous")
+                        Spacer()
+                        Text("\(result.value)").monospacedDigit()
+                        if result.isSimulated { Text("Sim").foregroundStyle(TableStyle.amber) }
                     }
-                    Spacer(minLength: 0)
+                    .font(.body)
+                    .foregroundStyle(TableStyle.ivory)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(historyLabel(at: index))
                 }
-                .accessibilityLabel("No rolls yet")
             } else {
-                HStack(spacing: 10) {
-                    ForEach(viewModel.lastFiveResults) { result in
-                        MiniDieTile(result: result)
+                HStack(alignment: .top, spacing: 0) {
+                    ForEach(0..<5, id: \.self) { index in
+                        VStack(spacing: 5) {
+                            if index < viewModel.lastFiveResults.count {
+                                let result = viewModel.lastFiveResults[index]
+                                Text("\(result.value)")
+                                    .font(.title.weight(index == 0 ? .semibold : .regular).monospacedDigit())
+                                    .foregroundStyle(index == 0 ? TableStyle.ivory : secondary)
+                                Text(result.isSimulated ? "Sim" : " ")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(TableStyle.amber)
+                            } else {
+                                Text("—").font(.title).foregroundStyle(secondary.opacity(0.5))
+                            }
+                        }
+                        .frame(maxWidth: .infinity)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(historyLabel(at: index))
+                        .accessibilityHidden(index >= viewModel.lastFiveResults.count)
                     }
-                    Spacer(minLength: 0)
                 }
             }
         }
-        .padding(.top, 4)
+        .frame(maxWidth: 360)
+        .frame(maxWidth: .infinity)
     }
 
-    // MARK: - Bottom Pinned Control Bar
-
-    private var bottomControlBar: some View {
-        VStack(spacing: 6) {
-            Button {
-                viewModel.simulateRoll()
-            } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "dice.fill")
-                    Text("Simulate Roll")
-                        .fontWeight(.semibold)
-                }
-                .frame(maxWidth: .infinity, minHeight: 46)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .disabled(viewModel.isRolling)
-            .accessibilityHint("Development and UI testing only. Does not use AirPods motion.")
-
-            HStack {
-                Text("Manual test mode — never reports AirPods connected.")
-                    .font(.caption2)
-                    .foregroundStyle(mutedText)
-                Spacer()
-                Button("Sensor Debug") {
-                    showDebug = true
-                }
-                .font(.caption2.weight(.semibold))
-            }
-        }
-        .padding(.horizontal, 20)
-        .padding(.top, 10)
-        .padding(.bottom, 8)
-        .background(.ultraThinMaterial)
+    private func historyLabel(at index: Int) -> String {
+        guard index < viewModel.lastFiveResults.count else { return "" }
+        let result = viewModel.lastFiveResults[index]
+        return "\(index == 0 ? "Latest roll" : "Previous roll"), \(result.value)\(result.isSimulated ? ", simulated" : "")"
     }
 
-    private var statusMessage: String {
-        switch viewModel.motionStatus {
-        case .waiting:
-            return "Connect compatible AirPods (Pro or Max) to enable motion rolls."
-        case .ready:
-            return viewModel.hasEverRolled
-                ? "Shake or roll your AirPods in your hand to roll again."
-                : "Hold your AirPods outside your ears and shake to roll."
-        case .unavailable:
-            return viewModel.motionService.errorMessage
-                ?? "AirPods are connected, but motion samples are not streaming."
-        case .rolling:
-            return "Motion detected — let the AirPods come to rest to reveal the face."
-        case .result:
-            return "Settled. Shake your AirPods again for the next roll."
-        }
-    }
-
-    // MARK: - Setup Instructions Sheet
-
-    private var setupSheet: some View {
+    private var setup: some View {
         NavigationStack {
             List {
-                Section("Required Before Rolling Outside Ears") {
-                    setupStep(
-                        number: "1",
-                        title: "Connect Compatible AirPods",
-                        detail: "Pair AirPods Pro, AirPods Max, or AirPods (3rd gen+) with motion sensors to this iPhone."
-                    )
-                    setupStep(
-                        number: "2",
-                        title: "Disable Automatic Ear Detection",
-                        detail: "Open iPhone Settings → Bluetooth → tap ⓘ next to your AirPods → turn OFF Automatic Ear Detection."
-                    )
-                    setupStep(
-                        number: "3",
-                        title: "Hold AirPods Outside Your Ears",
-                        detail: "Remove both AirPods from your ears and hold them in your hand like physical dice."
-                    )
-                    setupStep(
-                        number: "4",
-                        title: "Verify Live Sensor Stream",
-                        detail: "Confirm the header shows “Ready to Roll” with the green LIVE badge before shaking."
-                    )
+                Section {
+                    Label {
+                        Text("Your AirPods are the dice controller. Hold them in your hand, shake, then let them settle.")
+                    } icon: {
+                        Image(systemName: "airpods")
+                    }
                 }
-
-                Section("Hardware Limitation Notice") {
-                    Text("Disabling Automatic Ear Detection does not guarantee motion data on every AirPods firmware or model. AirDice verifies that real CMHeadphoneMotionManager samples arrive and will explicitly report if your hardware stops streaming outside the ears.")
-                        .font(.footnote)
+                Section("Before your first roll") {
+                    setupStep("1", "Connect your AirPods",
+                              "Connect compatible AirPods to this iPhone.")
+                    setupStep("2", "Turn off Automatic Ear Detection",
+                              "Settings → Bluetooth → ⓘ beside your AirPods → Automatic Ear Detection off.")
+                    setupStep("3", "Keep them outside your ears",
+                              "Hold the AirPods in your hand. Wait for “Ready to roll,” then shake gently and let them come to rest.")
+                }
+                Section {
+                    Text("Some AirPods models or firmware stop sending motion outside the ears, even with Automatic Ear Detection off. AirDice only shows readiness when real motion samples arrive.")
                         .foregroundStyle(.secondary)
+                } header: {
+                    Text("Hardware compatibility")
                 }
             }
-            .navigationTitle("AirPods Setup")
+            .navigationTitle("Set up AirPods")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -367,26 +331,19 @@ public struct ContentView: View {
                 }
             }
         }
+        .tint(TableStyle.mint)
         .preferredColorScheme(.dark)
     }
 
-    private func setupStep(number: String, title: String, detail: String) -> some View {
-        HStack(alignment: .top, spacing: 12) {
-            Text(number)
-                .font(.subheadline.monospacedDigit().weight(.bold))
-                .foregroundStyle(.white)
-                .frame(width: 26, height: 26)
-                .background(Circle().fill(accentBlue))
-
-            VStack(alignment: .leading, spacing: 3) {
-                Text(title)
-                    .font(.subheadline.weight(.semibold))
-                Text(detail)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+    private func setupStep(_ number: String, _ title: String, _ detail: String) -> some View {
+        HStack(alignment: .top, spacing: 14) {
+            Text(number).font(.body.monospacedDigit()).foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(title).font(.headline)
+                Text(detail).font(.subheadline).foregroundStyle(.secondary)
             }
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, 6)
     }
 }
 

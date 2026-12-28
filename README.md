@@ -1,115 +1,169 @@
-# AirDice — AirPods-Powered Dice Rolling
+<div align="center">
 
-A native iOS app (SwiftUI, iOS 17+) that turns your Apple AirPods into a physical
-dice-rolling controller. Hold the AirPods in your hand, shake/roll them, and the
-app detects the motion via `CMHeadphoneMotionManager` and reveals a random die
-face (1–6).
+# AirDice
 
-Motion determines **when** a roll happens. `Int.random(in: 1...6)` determines the
-value — every face has equal probability. Outcomes are never derived from
-orientation.
+### Your AirPods. A physical dice controller.
 
-## Project layout
+A native iPhone app that turns a shake of your AirPods into a fair dice roll.
 
+![Platform: iOS 17+](https://img.shields.io/badge/iOS-17%2B-193B34?style=flat-square&logo=apple&logoColor=white)
+![Built with SwiftUI](https://img.shields.io/badge/Built_with-SwiftUI-F05138?style=flat-square&logo=swift&logoColor=white)
+![No external dependencies](https://img.shields.io/badge/Dependencies-None-193B34?style=flat-square)
+
+[Get started](#get-started) · [Hardware limitations](#hardware-limitations) · [Development](#development)
+
+</div>
+
+<br>
+
+<div align="center">
+<img src="docs/screenshots/waiting.png" width="240" alt="AirDice's pine tabletop and ivory die, waiting for AirPods">
+&nbsp;&nbsp;
+<img src="docs/screenshots/simulated-roll.png" width="240" alt="A clearly labeled simulated roll with recent history">
+&nbsp;&nbsp;
+<img src="docs/screenshots/setup.png" width="240" alt="Native AirPods setup instructions and hardware compatibility notice">
+</div>
+
+<p align="center"><sub>Actual iPhone Simulator captures. The shown result is simulated, not evidence of live AirPods input.</sub></p>
+
+## A dice tray for your game table
+
+Hold compatible AirPods **outside your ears**, shake them in your hand, and let
+them settle. AirDice listens for headphone motion and reveals a number from
+**1 to 6** on a quiet, shared tabletop screen.
+
+- **Real headphone input** — `CMHeadphoneMotionManager`, never the iPhone accelerometer.
+- **Shake → settle → reveal** — a finite-state detector with hysteresis and cooldown.
+- **Fair outcomes** — motion decides *when* to roll; `Int.random(in: 1...6)` decides the face.
+- **A focused native stage** — matte ivory die, pine tabletop, and the last five rolls.
+- **Diagnostics on demand** — live sensor readings, sample age/rate, experimental thresholds, and a bounded event log.
+- **Honest manual testing** — a labeled **Simulate Roll** action inside Sensor Debug.
+- **Local by design** — no backend, accounts, subscriptions, or external dependencies.
+
+> [!IMPORTANT]
+> **Out-of-ear motion streaming is hardware- and firmware-dependent.**
+> Disabling Automatic Ear Detection does not guarantee samples. The app must
+> receive recent real readings before showing readiness. End-to-end AirPods
+> behavior still needs validation on physical hardware; Simulator tests cannot
+> establish compatibility.
+
+## Get started
+
+### Requirements
+
+- A Mac with Xcode and the iOS SDK.
+- An iPhone running **iOS 17 or later** for real sensor testing.
+- Compatible AirPods exposing headphone motion through Core Motion.
+- An Apple Account configured in Xcode for device signing. A free account can be
+  used for personal development installs; paid membership is not needed for this.
+
+### Build and run
+
+```sh
+git clone https://github.com/adityatheperson/airdice.git
+cd airdice
+open AirDice.xcodeproj
 ```
-AirDice.xcodeproj
-AirDice/
-  AirDiceApp.swift                 App entry point
-  Models/
-    MotionSample.swift             Sensor reading (decoupled from CoreMotion)
-    RollState.swift                MotionStatus + RollState enums
-    RollResult.swift               Completed roll (value, timestamp, simulated flag)
-  Logic/
-    RollDetector.swift             IDLE → ROLLING → SETTLING → (cooldown) → IDLE
-  Services/
-    HeadphoneMotionService.swift   CMHeadphoneMotionManager wrapper (@MainActor)
-  ViewModels/
-    DiceViewModel.swift            Observable state, history, event log
-  Views/
-    ContentView.swift              Main dice interface (dark theme)
-    DiceView.swift                 Graphical pip die + rolling animation
-    DebugView.swift                Live sensors, thresholds, bounded event log
-AirDiceTests/
-  RollDetectorTests.swift          11 detector tests (requirements 1–10 + spike)
-  MotionMathTests.swift            Magnitude math, hysteresis, ViewModel wiring
+
+1. Select the **AirDice** scheme.
+2. For a physical iPhone, choose your own team under **Signing & Capabilities**.
+3. Select a run destination and press **⌘R**.
+4. If prompted, enable Developer Mode and trust the developer profile on the phone.
+
+### Set up the AirPods
+
+1. Connect compatible AirPods to the iPhone.
+2. Open **Settings → Bluetooth → ⓘ beside your AirPods**.
+3. Turn **Automatic Ear Detection off**, where available.
+4. Hold the AirPods **outside your ears** and return to AirDice.
+5. Wait for **Ready to roll**, then shake gently and let them come to rest.
+
+Use a secure grip and a soft surface. Do not throw or drop your AirPods.
+
+The question-mark button opens setup instructions. The sliders button opens
+**Sensor Debug**, including the manual test action.
+
+## Hardware limitations
+
+- Bluetooth audio connectivity is **not** proof of motion-data access.
+- Some AirPods/firmware combinations stop streaming outside the ears regardless
+  of the Automatic Ear Detection setting.
+- If samples are missing, stale, or unavailable, AirDice reports that state
+  rather than substituting phone motion or inventing sensor readings.
+- Only motion privacy access is requested (`NSMotionUsageDescription`); no
+  microphone, camera, or location permission is needed.
+- The iOS Simulator supports UI testing and manual simulation, **not live AirPods motion**.
+
+## Development
+
+### Build and test from the terminal
+
+First discover available destinations:
+
+```sh
+xcrun simctl list devices available
+xcodebuild -project AirDice.xcodeproj -scheme AirDice -showdestinations
 ```
 
-Sensor reading (`HeadphoneMotionService`) is separated from roll detection
-(`RollDetector`), so the algorithm is fully testable with simulated samples.
+Replace the example destination with an installed simulator:
 
-## Roll-detection algorithm
-
-Finite-state machine with threshold hysteresis:
-
-- **IDLE** — below thresholds, monitoring.
-- **ROLLING** — entered when rotation magnitude ≥ 2.0 rad/s **or** acceleration
-  magnitude ≥ 1.5 g. A brief spike alone is not enough: sustained active motion
-  of ≥ 200 ms is required before settling can begin, otherwise prolonged quiet
-  discards it as noise (back to IDLE, no result).
-- **SETTLING** — entered when motion drops below the stop thresholds
-  (0.5 rad/s and 0.5 g). If strong motion resumes, returns to ROLLING
-  (settling timer cancelled). Values in the hysteresis band hold the state
-  without restarting the timer.
-- **RESULT + cooldown** — after ~500 ms of quiet, exactly one `Int.random`
-  result is emitted, then a 1 s cooldown suppresses duplicates.
-
-All thresholds live in `RollDetectorConfig` and are adjustable at runtime from
-the Sensor Debug screen (gear icon) — they are experimental and **not
-calibrated** for actual AirPods hardware.
-
-## Setup: testing on a real iPhone
-
-1. Open `AirDice.xcodeproj` in Xcode on a Mac with your Apple ID signed in.
-2. Select your **physical iPhone** (iOS 17+) as the run destination.
-   AirPods motion APIs do not work in the Simulator.
-3. Set the app target's Signing team to your Apple ID, then Run.
-4. Connect supported AirPods (Pro / Pro 2 / Max with motion sensors).
-5. On iPhone go to **Settings → Bluetooth → ⓘ (your AirPods) → turn OFF
-   Automatic Ear Detection** (in-app setup sheet says the same).
-6. Take the AirPods **out of your ears**, hold them, return to the app.
-7. The status should read **“Ready to Roll”** with a green **live** indicator.
-   Shake the AirPods to roll.
-
-## Known hardware limitations (important)
-
-- **Out-of-ears streaming is hardware/firmware-dependent and cannot be
-  guaranteed from code.** Some AirPods models stop delivering
-  `CMHeadphoneMotionManager` samples when removed from ears, regardless of the
-  Automatic Ear Detection setting. The app verifies samples are actually
-  arriving (live indicator + sample age on the debug screen) and reports
-  “Waiting for AirPods” / “Motion Unavailable” explicitly instead of faking
-  data. If your model stops streaming out of ears, that combination is
-  unsupported — the app will say so.
-- An active Bluetooth audio connection does **not** imply motion-data access.
-- Microphone, camera, location, etc. are never requested — only
-  `NSMotionUsageDescription`.
-
-## Manual test mode
-
-The **Simulate Roll** button generates a random result with the same animation
-for UI testing without AirPods. Simulated rolls are tagged `[SIM]` in the event
-log, get a yellow outline in history, and never change the motion status —
-simulation is never presented as connected hardware.
-
-## Build & test
-
-```bash
-# Build (physical device or simulator)
+```sh
 xcodebuild -project AirDice.xcodeproj -scheme AirDice \
+  -configuration Debug \
   -destination 'platform=iOS Simulator,name=iPhone 17' build
 
-# Run the 16 unit tests (no hardware needed)
 xcodebuild -project AirDice.xcodeproj -scheme AirDice \
+  -configuration Debug \
   -destination 'platform=iOS Simulator,name=iPhone 17' test
 ```
 
-## Definition-of-Done status
+The latest local verification passed **16 unit tests** on an iPhone 18 Pro
+simulator. Tests cover motion magnitudes, noise rejection, settling interruption,
+single-result behavior, cooldown, disconnection, result range, and view-model
+coordination. They do not certify real AirPods compatibility.
 
-- [x] Builds and runs (verified on simulator; device run needs a physical iPhone).
-- [x] Streams live AirPods motion via `CMHeadphoneMotionManager` (code path;
-      live hardware verification requires device + supported AirPods).
-- [ ] Out-of-ears continuity — **must be verified on hardware**; the app
-      detects and reports either outcome honestly.
-- [x] Shake → exactly one random 1–6 result; repeatable without touching iPhone.
-- [x] Disconnect/permission errors handled; debug screen shows live readings.
-- [x] Clean dark UI; 16/16 unit tests passing.
+### Detector defaults
+
+| Parameter | Initial value |
+| --- | --- |
+| Rotation start / stop | 2.0 / 0.5 rad/s |
+| Acceleration start / stop | 1.5 / 0.5 g |
+| Minimum active rolling | 200 ms |
+| Settling | 500 ms |
+| Cooldown | 1 second |
+
+These are **experimental, not calibrated** values. Adjust them in Sensor Debug.
+The detector is independent of Core Motion and can be tested with synthetic
+samples without pretending hardware is connected.
+
+### Project layout
+
+```text
+AirDice/
+├── AirDiceApp.swift
+├── Models/              Motion samples, states, and results
+├── Services/            Headphone motion lifecycle and readings
+├── Logic/               Testable roll-detection state machine
+├── ViewModels/          Observable state and dice coordination
+└── Views/               Native stage, die, setup, and diagnostics
+AirDiceTests/            XCTest algorithm and view-model coverage
+docs/screenshots/        Simulator screenshots used in this README
+```
+
+### Design and review
+
+- [DESIGN.md](DESIGN.md) — implemented visual tokens, layout, motion, and accessibility.
+- [PRODUCT.md](PRODUCT.md) — product intent and constraints.
+- [AGENTS.md](AGENTS.md) — guidance for coding agents.
+- [UI plan](.impeccable/ui-plan.md) — Astra's planning handoff to Sol.
+- [UI review](.impeccable/review/finish-review.md) — scoped review and remaining validation limits.
+
+Debug builds accept `-review-setup`, `-review-debug`, and `-review-simulate`
+launch arguments for repeatable screen capture. Simulation uses the real manual
+test action, not fixed outcomes or fabricated sensor input.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports are especially useful when
+they include the iPhone model, iOS version, AirPods model/firmware, out-of-ear
+behavior, and a Sensor Debug screenshot.

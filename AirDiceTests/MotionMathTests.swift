@@ -52,6 +52,14 @@ final class MotionMathTests: XCTestCase {
         }
         XCTAssertEqual(vm.rollHistory.count, 1)
         XCTAssertNotNil(vm.currentValue)
+        XCTAssertFalse(vm.isRolling, "The die must stop moving after a completed roll")
+        XCTAssertEqual(
+            MotionConnectionPresentation.resolve(
+                service: vm.motionService, now: .now, requestedAt: .now
+            ),
+            .waiting,
+            "A result alone must never imply a live headphone connection"
+        )
         XCTAssertTrue(vm.eventLog.contains { $0.contains("Dice result generated") })
     }
 

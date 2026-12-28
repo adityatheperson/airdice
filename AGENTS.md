@@ -65,6 +65,7 @@ Simulator testing covers UI, simulation, and algorithm tests, **not real AirPods
 - The user requested **professional redesign mockups**, not another unapproved polish of the current design. Do not treat the incumbent UI as the approved final visual direction.
 - Confirmed scene: tabletop/board-game use. Confirmed home-screen goal: a pure consumer stage with die, subtle connection status, and recent history; developer telemetry and manual simulation belong in the debug sheet.
 - `.impeccable/mocks/decision/` contains exploratory mockups and the decision payload. They are **not approved production designs** unless the user explicitly selects one.
+- The user subsequently delegated a native UI plan to 6.3 Astra and implementation to 6.1 Sol. The current implementation follows `.impeccable/ui-plan.md`; `DESIGN.md` records its pine-tabletop and ivory-die system. Keep the earlier mockup board separate from this implemented direction.
 - Use the `impeccable` skill for further design work. Present mockups and get approval before replacing the shipping visual world. Preserve working sensor behavior during UI changes.
 - Keep native navigation and controls, Dynamic Type, accessible contrast, 44-point touch targets, and honest unavailable/permission states. Verify layouts in Simulator screenshots, including large text and supported orientations.
 - HTML files in the mockup folder are design-only artifacts, not permission to implement the product as a website.

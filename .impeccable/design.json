@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T00:00:00Z",
+  "title": "Design System: AirDice",
+  "extensions": {
+    "platform": "Native SwiftUI, iOS 17+",
+    "sources": ["AirDice/Views/ContentView.swift", "AirDice/Views/DiceView.swift", "AirDice/Views/DebugView.swift"],
+    "evidence": {
+      "screenshot": ".impeccable/review/phone-result.png",
+      "purpose": "Simulator UI review evidence only; not a shipped raster or hardware validation.",
+      "assets": "Code-led SwiftUI shapes, gradients, SF Symbols and native controls; no shipped raster artwork.",
+      "previews": "HTML/CSS below are documentation-panel approximations, not production components. Native system rendering and Dynamic Type remain authoritative."
+    },
+    "colorMeta": {
+      "pine-background": { "role": "neutral", "displayName": "Deep pine table", "canonical": "rgb(3.9% 9% 8.6%)" },
+      "pine-center": { "role": "neutral", "displayName": "Pine wash", "canonical": "rgb(9.8% 23% 20.4%)" },
+      "ivory-text": { "role": "neutral", "displayName": "Ivory text", "canonical": "rgb(96.5% 95.3% 91.4%)" },
+      "sage-secondary": { "role": "neutral", "displayName": "Sage supporting text", "canonical": "rgb(70.6% 78.4% 75.3%)" },
+      "mint-action": { "role": "primary", "displayName": "Mint action", "canonical": "rgb(57.3% 89.8% 78%)" },
+      "amber-simulation": { "role": "secondary", "displayName": "Amber simulation and caution", "canonical": "rgb(100% 82.4% 54.1%)" },
+      "ivory-face-light": { "role": "neutral", "displayName": "Ivory face light", "canonical": "rgb(100% 99% 94%)" },
+      "ivory-face-shade": { "role": "neutral", "displayName": "Ivory face shade", "canonical": "rgb(93% 91% 85%)" },
+      "die-edge": { "role": "neutral", "displayName": "Die lower edge", "canonical": "rgb(79% 76% 69%)" },
+      "pine-ink": { "role": "neutral", "displayName": "Pine pip ink", "canonical": "rgb(6% 15% 13%)" }
+    },
+    "typographyMeta": {
+      "status": { "displayName": "Connection", "purpose": "SwiftUI subheadline, medium; Dynamic Type." },
+      "result": { "displayName": "Result", "purpose": "SwiftUI title2, semibold; Dynamic Type." },
+      "body": { "displayName": "Supporting text", "purpose": "SwiftUI body; recovery action adds medium weight." },
+      "history-label": { "displayName": "Recent rolls heading", "purpose": "SwiftUI subheadline, semibold." },
+      "simulation-label": { "displayName": "Sim marker", "purpose": "SwiftUI caption, semibold." }
+    },
+    "shadows": [
+      { "name": "contact", "value": { "color": "black", "opacity": 0.25, "radiusPt": 5, "xPt": 0, "yPt": 5 }, "purpose": "Die contact shadow." },
+      { "name": "cast", "value": { "color": "black", "opacity": 0.22, "radiusPt": 22, "xPt": 0, "yPt": 14 }, "purpose": "Die soft cast shadow." }
+    ],
+    "motion": [
+      { "name": "rolling", "value": { "faces": [2, 5, 3, 6, 1, 4], "intervalMs": 110, "tiltDegrees": [-7, 7], "liftPt": 5, "curve": "easeInOut", "durationMs": 110 }, "purpose": "Cancellable task keyed to isRolling and Reduce Motion; presentation only." },
+      { "name": "return", "value": { "curve": "easeOut", "durationMs": 200, "trigger": "isRolling" }, "purpose": "Return to rest; disabled by Reduce Motion." },
+      { "name": "reduce-motion", "value": "Static AirPods engraving during rolling; immediate completed face.", "purpose": "No tilt, lift or cycling." }
+    ],
+    "breakpoints": [
+      { "name": "compact-padding", "value": "geometry.width < 360pt: 20pt horizontal padding; otherwise 28pt" },
+      { "name": "landscape", "value": "geometry.width > geometry.height && !dynamicTypeSize.isAccessibilitySize" },
+      { "name": "accessibility", "value": "dynamicTypeSize.isAccessibilitySize: single scrolling column and vertical history" }
+    ],
+    "geometry": {
+      "portraitDieSide": "min(width * 0.64, max(176, height * 0.40), 292) pt",
+      "landscapeDieSide": "min(height * 0.72, 248) pt",
+      "dieCornerRadius": "side * 0.15, continuous",
+      "dieEdgeOffsetY": "side * 0.02",
+      "pipDiameter": "side * 0.14; ace side * 0.18",
+      "pipCenters": [0.24, 0.5, 0.76],
+      "engravingSize": "side * 0.32",
+      "historyMaxWidthPt": 360,
+      "captionMinHeightPt": 92,
+      "toolbarMinTargetPt": [44, 44]
+    },
+    "connection": {
+      "fresh": "isStreaming && sampleCount > 0 && status != waiting && status != unavailable && errorMessage == nil && last sample age in 0...3 seconds",
+      "refreshSeconds": 1,
+      "checkingWindowSeconds": 3,
+      "hardwareValidated": false,
+      "resolver": "MotionConnectionPresentation shared by stage and Debug",
+      "initialCaptions": { "waiting": "Connect your AirPods", "checking": "Hold AirPods in your hand", "unavailable": "Check AirPods setup", "live": "Shake your AirPods" },
+      "note": "No hardware validation claimed by this documentation. Debug distinguishes Updates requested from sample age/count."
+    },
+    "accessibility": {
+      "history": "Combined latest/previous, value and simulation labels at standard and accessibility sizes; empty slots hidden.",
+      "thresholdSliders": "All six native sliders have explicit labels and two-decimal accessibility values."
+    }
+  },
+  "components": [
+    {
+      "name": "Setup action",
+      "kind": "button",
+      "refersTo": "setup-action",
+      "description": "Native recovery action; preview approximates the label only.",
+      "html": "<button class=\"ds-setup\">↗ Set up AirPods</button>",
+      "css": ".ds-setup{font:500 17px system-ui;color:rgb(57.3% 89.8% 78%);background:transparent;border:0;min-height:44px;padding:8px}.ds-setup:hover{opacity:.9}.ds-setup:focus-visible{outline:2px solid currentColor;outline-offset:3px}.ds-setup:active{opacity:.65}"
+    },
+    {
+      "name": "Connection status",
+      "kind": "custom",
+      "refersTo": "connection-status",
+      "description": "Unboxed connection label independent of last result.",
+      "html": "<div class=\"ds-status\" role=\"status\">Waiting for AirPods</div>",
+      "css": ".ds-status{font:500 15px system-ui;text-align:center;color:rgb(70.6% 78.4% 75.3%)}"
+    },
+    {
+      "name": "Ivory die",
+      "kind": "custom",
+      "refersTo": "die",
+      "description": "Noninteractive single result; example ace, not fabricated sensor output.",
+      "html": "<div class=\"ds-die\" role=\"img\" aria-label=\"Die showing 1\"><span class=\"ds-pip\"></span></div>",
+      "css": ".ds-die{position:relative;width:200px;height:200px;border-radius:15%;display:grid;place-items:center;background:linear-gradient(135deg,rgb(100% 99% 94%),rgb(93% 91% 85%));box-shadow:0 4px 0 rgb(79% 76% 69%),0 5px 5px #0004,0 14px 22px #0004}.ds-pip{width:18%;height:18%;border-radius:50%;background:rgb(6% 15% 13%)}"
+    },
+    {
+      "name": "Simulated caption",
+      "kind": "custom",
+      "refersTo": "simulated-caption",
+      "description": "Explicit simulation identity persists after completion.",
+      "html": "<p class=\"ds-simulated\">Simulated roll: 6</p>",
+      "css": ".ds-simulated{font:600 22px system-ui;text-align:center;color:rgb(100% 82.4% 54.1%);margin:0}"
+    },
+    {
+      "name": "Recent rolls",
+      "kind": "custom",
+      "refersTo": "recent-rolls",
+      "description": "Unboxed newest-first results; preview includes one simulated roll.",
+      "html": "<section class=\"ds-history\" aria-label=\"Recent rolls\"><h3 class=\"ds-history-title\">Recent rolls</h3><div class=\"ds-history-row\"><div class=\"ds-latest\" aria-label=\"Latest roll, 6, simulated\">6<small class=\"ds-sim\">Sim</small></div><span aria-hidden=\"true\">—</span><span aria-hidden=\"true\">—</span><span aria-hidden=\"true\">—</span><span aria-hidden=\"true\">—</span></div></section>",
+      "css": ".ds-history{font-family:system-ui;max-width:360px;color:rgb(70.6% 78.4% 75.3%)}.ds-history-title{font-size:15px;font-weight:600;margin:0 0 16px}.ds-history-row{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:28px;font-variant-numeric:tabular-nums}.ds-latest{color:rgb(96.5% 95.3% 91.4%);font-weight:600}.ds-sim{display:block;margin-top:5px;font-size:12px;font-weight:600;color:rgb(100% 82.4% 54.1%)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A shared tabletop die, not a sensor dashboard.",
+    "overview": "A deep pine table holds one matte ivory die, with mint native actions and amber simulation labels. The consumer stage prioritizes the physical gesture, readable outcome, subtle connection status, and five recent rolls; diagnostics and manual testing live in native sheets.\n\nThis is documentation of the current iOS 17+ SwiftUI implementation, not approval of earlier exploratory mockups. The visual system is code-led: SwiftUI shapes, gradients, SF Symbols, and system controls; no shipped raster artwork. Screenshots are review evidence only, not production assets or proof of AirPods hardware validation.",
+    "keyCharacteristics": [
+      "One high-contrast die on an uninterrupted dark table.",
+      "Native navigation and Dynamic Type text roles.",
+      "Connection truth independent of simulated or previous results.",
+      "Cancellable presentation motion; diagnostics on demand."
+    ],
+    "rules": [],
+    "dos": [
+      "Do preserve the single ivory die and unboxed five-result history.",
+      "Do use native Dynamic Type roles, scrolling accessibility layouts, and explicit simulation labels.",
+      "Do require recent real samples before showing readiness and preserve setup compatibility caveats."
+    ],
+    "donts": [
+      "Don't move telemetry or manual simulation onto the consumer stage.",
+      "Don't substitute iPhone motion, derive results from orientation, or imply simulation proves connectivity.",
+      "Don't treat Simulator screenshots, builds, or unit tests as hardware validation."
+    ]
+  }
+}

@@ -3,18 +3,42 @@ import SwiftUI
 /// Developer screen: live sensor values, detector state, thresholds, event log.
 public struct DebugView: View {
     @ObservedObject var viewModel: DiceViewModel
+    @ObservedObject private var service: HeadphoneMotionService
     @Environment(\.dismiss) private var dismiss
+    private let onSimulate: () -> Void
+    private let trackingRequestedAt: Date
 
-    public init(viewModel: DiceViewModel) {
+    public init(viewModel: DiceViewModel, trackingRequestedAt: Date = .now,
+                onSimulate: @escaping () -> Void = {}) {
         self.viewModel = viewModel
+        _service = ObservedObject(wrappedValue: viewModel.motionService)
+        self.onSimulate = onSimulate
+        self.trackingRequestedAt = trackingRequestedAt
     }
 
     public var body: some View {
         NavigationStack {
+            TimelineView(.periodic(from: .now, by: 1)) { context in
             List {
+                Section {
+                    Button {
+                        onSimulate()
+                        viewModel.simulateRoll()
+                        dismiss()
+                    } label: {
+                        Label("Simulate Roll", systemImage: "dice")
+                    }
+                    .disabled(viewModel.isRolling)
+                } header: {
+                    Text("Manual test")
+                } footer: {
+                    Text("Uses no sensor input. Simulated results are labeled and never indicate an AirPods connection.")
+                }
                 Section("Connection & Telemetry") {
-                    row("Status", viewModel.motionStatus.displayText)
-                    row("Streaming", viewModel.motionService.isStreaming ? "YES" : "NO")
+                    row("Motion connection", MotionConnectionPresentation.resolve(
+                        service: service, now: context.date, requestedAt: trackingRequestedAt
+                    ).title)
+                    row("Updates requested", viewModel.motionService.isStreaming ? "YES" : "NO")
                     row("Device motion available", viewModel.motionService.isDeviceMotionAvailable ? "YES" : "NO")
                     row("Samples received", "\(viewModel.motionService.sampleCount)")
                     row("Sample rate", String(format: "%.1f Hz", viewModel.motionService.estimatedSampleRate))
@@ -94,6 +118,7 @@ public struct DebugView: View {
                     }
                 }
             }
+            }
             .navigationTitle("Sensor Debug")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -142,6 +167,8 @@ public struct DebugView: View {
                     .foregroundStyle(.secondary)
             }
             Slider(value: value, in: range, step: step)
+                .accessibilityLabel(label)
+                .accessibilityValue(String(format: "%.2f", value.wrappedValue))
         }
         .padding(.vertical, 2)
     }
