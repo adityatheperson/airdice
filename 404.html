@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    <title>Page missing — AirDice</title>
+    <meta charset="utf-8" />
+    <link
+      rel="preload"
+      as="font"
+      href="/airdice/fraunces-latin-standard-normal.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      href="/airdice/hand-small.webp"
+      media="(max-width:760px)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      href="/airdice/hand.webp"
+      media="(min-width:761px)"
+    />
+    <link rel="stylesheet" href="/airdice/style.css" />
+    <link rel="stylesheet" href="/airdice/parlor.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to return link</a>
+    <main class="table">
+      <div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="stage">
+        <div class="copy">
+          <h1>Off the<br /><em>table.</em></h1>
+          <p>404 · We couldn’t find that page.</p>
+          <a class="git" id="main" href="/airdice/">Return to AirDice ↗</a>
+        </div>
+        <div class="palm right"></div>
+        <img class="lost" width="32%" src="/airdice/pods.webp" alt="" />
+      </div>
+    </main>
+  </body>
+</html>

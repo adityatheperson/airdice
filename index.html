@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    <meta charset="utf-8" />
+    <link
+      rel="preload"
+      as="font"
+      href="/airdice/fraunces-latin-standard-normal.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      href="/airdice/hand-small.webp"
+      media="(max-width:760px)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      href="/airdice/hand.webp"
+      media="(min-width:761px)"
+    />
+    <title>AirDice — Roll a die with your AirPods</title>
+    <meta
+      name="description"
+      content="Shake compatible AirPods in your hand and watch a die settle on your iPhone. Try the AirDice simulation and learn how to set up the iOS app."
+    />
+    <meta
+      property="og:title"
+      content="AirDice — Roll a die with your AirPods"
+    />
+    <meta
+      property="og:description"
+      content="Shake, settle and reveal a roll on your iPhone. Try the interactive simulation."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0c3026" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="seal.js"></script>
+    <script defer src="roll.js"></script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "AirDice",
+        "description": "Roll a die with your AirPods."
+      }
+    </script>
+    <link rel="stylesheet" href="parlor.css" />
+  <link rel="canonical" href="https://adityatheperson.github.io/airdice/">
+<meta property="og:image" content="https://adityatheperson.github.io/airdice/pods.webp"></head>
+  <body>
+    <a class="skip" href="#roll">Skip to the simulation</a>
+    <main>
+      <div class="table" id="top">
+        <div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <header>
+          <a class="brand" href="#top"
+            ><img alt="" src="mark.svg" width="40" height="40" />AirDice</a
+          >
+          <nav>
+            <a href="#play">How it works</a><a href="#setup">Setup</a
+            ><a class="git" href="https://github.com/adityatheperson/airdice">
+              <i class="from">Build from</i> <span class="wide">GitHub</span
+              ><span class="narrow">Build on Mac</span><span>↗</span></a
+            >
+          </nav>
+        </header>
+        <div class="stage">
+          <div class="copy">
+            <svg class="crest" viewBox="0 0 180 42" aria-hidden="true">
+              <g fill="currentColor">
+                <path
+                  d="M0 20h55l10-3-4 3 4 3-10-2H0Zm180 0h-55l-10-3 4 3-4 3 10-2h55Z"
+                />
+                <path
+                  d="M90 0C91 15 95 18 107 20C95 22 91 25 90 40C89 25 85 22 73 20C85 18 89 15 90 0Z"
+                />
+                <circle cx="68" cy="20" r="2" />
+                <circle cx="112" cy="20" r="2" />
+              </g>
+            </svg>
+            <h1>Same shake.<br /><em>Fresh roll.</em></h1>
+            <p>
+              Shake your AirPods to roll a die on iPhone. In this simulation,
+              replay one shake for another roll.
+            </p>
+            <button id="roll">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <g transform="rotate(15 12 12)">
+                  <rect x="3" y="3" width="18" height="18" rx="4" />
+                  <path
+                    stroke-linecap="round"
+                    stroke-width="3"
+                    d="M8 8h.01M12 12h.01M16 16h.01"
+                  />
+                </g></svg
+              ><span>Try a sample shake</span>
+            </button>
+            <div class="record" hidden>
+              <strong>Simulated roll</strong>
+              <a href="#proof">View score slip <span>↓</span></a>
+            </div>
+          </div>
+          <div class="scene">
+            <div class="palm left"></div>
+            <div class="palm right"></div>
+            <svg
+              viewBox="0 0 140 140"
+              class="engraving halo"
+              aria-hidden="true"
+            ></svg>
+            <svg class="flight" aria-hidden="true">
+              <path />
+              <circle r="5" />
+            </svg>
+            <div class="device">
+              <div class="phone" aria-hidden="true">
+                <div class="screen">
+                  <div class="bar">9:41 <span>▮▮▮ ▰</span></div>
+                  <strong>AirDice</strong><small>Simulation</small>
+                  <div class="die"></div>
+                  <b id="caption">Example face</b>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 160 32"
+                    class="signature"
+                  >
+                    <path d="" />
+                  </svg>
+                  <div class="past">
+                    Recent rolls
+                    <div id="history">No rolls yet</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button id="pods" aria-label="Shake AirPods to simulate a roll">
+              <img
+                width="760"
+                height="760"
+                draggable="false"
+                src="pods.webp"
+                alt=""
+              />
+            </button>
+            <div class="hint" aria-hidden="true">
+              <span>Drag to shake</span
+              ><svg viewBox="0 0 100 70">
+                <path
+                  d="M5 12Q49 -7 52 24T32 29Q32 6 68 21Q88 28 86 64M75 51L86 65L96 49"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+          </div>
+          <div role="status" class="sr"></div>
+        </div>
+        <div class="foot">
+          <div class="seal" aria-hidden="true">✦</div>
+          <a href="#play"><span>↓</span> How it works</a
+          ><span
+            >iOS 17+<span class="mac"> · Build with Xcode on Mac</span></span
+          >
+        </div>
+      </div>
+
+      <section id="proof" hidden>
+        <div>
+          <h2>Your shake,<br /><em>on paper.</em></h2>
+          <p>
+            Replay any row for a fresh roll. Green rows share a motion, even
+            when the results differ. The newest roll comes first.
+          </p>
+          <div id="comparison" aria-live="polite"></div>
+          <div class="actions">
+            <button id="repeat">
+              Replay latest <span aria-hidden="true">↻</span></button
+            ><button id="save" title="Download score slip as SVG">
+              Save slip <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </div>
+        <div class="ticket">
+          <div class="imprint" aria-hidden="true">
+            <svg viewBox="0 0 140 140" class="engraving"></svg><b></b>
+          </div>
+          <div class="ticketHead">
+            <img src="mark.svg" alt="" width="30" height="30" />AirDice
+            <small>Simulation</small>
+          </div>
+          <div class="key">All rolls<span>Motion</span><span>Result</span></div>
+          <div
+            class="slip"
+            role="list"
+            aria-label="Last five simulated rolls, newest first"
+          ></div>
+          <div class="ticketFoot">Simulation <b>Newest first</b></div>
+        </div>
+      </section>
+      <section id="play">
+        <h2>How it <em>works.</em></h2>
+        <div class="rules">
+          <svg
+            aria-hidden="true"
+            class="route"
+            viewBox="0 0 1000 140"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M230 70C295 14 306 123 362 82S294 27 338 75Q384 114 427 61M575 69Q623 16 680 68T786 62"
+              stroke-dasharray="6 8"
+            />
+          </svg>
+          <article>
+            <div class="plate" aria-hidden="true"></div>
+            <h3>Set the table</h3>
+            <p>
+              Lay your iPhone flat where everyone can see it. Open AirDice and
+              wait for live motion from your AirPods.
+            </p>
+          </article>
+          <article>
+            <div class="plate" aria-hidden="true"></div>
+            <h3>Give them a shake</h3>
+            <p>
+              Hold the AirPods in your hand, outside your ears. Shake them like
+              dice. The phone stays on the table.
+            </p>
+          </article>
+          <article>
+            <div class="plate" aria-hidden="true"></div>
+            <h3>Let them settle</h3>
+            <p>
+              Still your hand to reveal one roll. Motion sets the timing. The
+              app picks a random number from 1 to 6.
+            </p>
+          </article>
+        </div>
+        <a href="#top" class="back"
+          ><b id="again">Try the simulation</b> <span>↑</span></a
+        >
+      </section>
+      <section id="setup">
+        <div class="pressmark" aria-hidden="true">
+          <svg class="engraving" viewBox="0 0 140 140"></svg>
+        </div>
+        <div>
+          <h2>Before <br />you <em>roll.</em></h2>
+          <a
+            class="git"
+            href="https://github.com/adityatheperson/airdice#get-started"
+          >
+            <i class="from">Build from</i> <span class="wide">GitHub</span
+            ><span class="narrow">Build on Mac</span><span>↗</span></a
+          >
+        </div>
+        <div class="steps">
+          <h3>Set up your iPhone</h3>
+          <p>
+            Use a Mac with Xcode to build AirDice for an iPhone running iOS 17
+            or later. Pair compatible AirPods and allow motion access when
+            prompted.
+          </p>
+          <h3>Turn off <br class="phoneBreak" />Automatic Ear Detection</h3>
+          <p>
+            In Settings → Bluetooth, tap the info button beside your AirPods.
+            Switch off Automatic Ear Detection. Out-of-ear motion still depends
+            on your hardware and firmware.
+          </p>
+          <details>
+            <summary>What if AirDice keeps waiting?</summary>
+            <p>
+              Open Sensor Debug and check whether the sample count rises while
+              you hold your AirPods. A Bluetooth connection alone isn’t enough.
+              If samples stop outside your ears, the app can’t detect a roll.
+              Physical compatibility is still being tested.
+            </p>
+          </details>
+          <details>
+            <summary>Does the website use my AirPods?</summary>
+            <p>
+              No. Drag to draw a shake or use the sample gesture. The browser
+              keeps only your five latest simulated rolls until you reload. Only
+              the iPhone app reads headphone motion.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#top"
+        ><img alt="" src="mark.svg" width="34" height="34" />AirDice</a
+      ><a href="#top">Back to top <span>↑</span></a>
+    </footer>
+  </body>
+</html>
